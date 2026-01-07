@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengumuman Siswa Eligible SNMBP 2026 - SMA Swasta St. Yosep Aekkanopan</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom, #f0f4f8, #d9e2ec);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .container {
+      width: 90%;
+      max-width: 700px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      overflow: hidden;
+      position: relative;
+    }
+    header {
+      background: linear-gradient(135deg, #003a70, #0056a0);
+      color: white;
+      padding: 40px 30px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 10px 0;
+      font-size: 28px;
+      font-weight: bold;
+    }
+    header p {
+      margin: 8px 0 0;
+      font-size: 16px;
+      opacity: 0.9;
+      line-height: 1.5;
+    }
+    .content {
+      padding: 40px;
+      text-align: center;
+    }
+    input, button {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    button {
+      background: #003a70;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #002850;
+    }
+    button:disabled {
+      background: #aaa;
+      cursor: not-allowed;
+    }
+    .captcha {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 15px 0;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .result {
+      display: none;
+      margin-top: 30px;
+      padding: 30px;
+      border-radius: 10px;
+      transition: all 0.5s ease;
+    }
+    .lulus {
+      border: 3px solid #006400;
+      background: #f0fff0;
+    }
+    .tidak-lulus {
+      border: 3px solid #8b0000;
+      background: #fff0f0;
+    }
+    .judul-lulus {
+      color: #006400;
+      font-size: 28px;
+      font-weight: bold;
+    }
+    .judul-tidak-lulus {
+      color: #8b0000;
+      font-size: 28px;
+      font-weight: bold;
+    }
+    .important {
+      background: #fff3cd;
+      border: 1px solid #ffeaa7;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 25px;
+      font-weight: bold;
+      color: #856404;
+      font-size: 16px;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #003a70;
+      color: white;
+      font-size: 14px;
+    }
+
+    /* Countdown Styling */
+    #lockedPage {
+      padding: 40px;
+      text-align: center;
+    }
+    .locked-message {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #444;
+      margin-bottom: 40px;
+    }
+    .countdown-container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .time-block {
+      background: #003a70;
+      color: white;
+      border-radius: 10px;
+      padding: 20px;
+      width: 100px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    .time-number {
+      font-size: 48px;
+      font-weight: bold;
+      height: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .flip-card {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      line-height: 60px;
+    }
+    .time-label {
+      font-size: 14px;
+      margin-top: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Loading */
+    .loading-overlay {
+      display: none;
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(255, 255, 255, 0.9);
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 10;
+      border-radius: 12px;
+    }
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 5px solid #f3f3f3;
+      border-top: 5px solid #003a70;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 20px;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .loading-text {
+      font-size: 18px;
+      color: #003a70;
+      font-weight: bold;
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>PENGUMUMAN RESMI</h1>
+      <p>Siswa Eligible Jalur SNMBP 2026<br>
+         SMA Swasta St. Yosep Aekkanopan<br>
+         Tahun Pelajaran 2025/2026</p>
+    </header>
+
+    <!-- Halaman Terkunci dengan Countdown + Suara -->
+    <div class="content" id="lockedPage">
+      <h2>Pengumuman Belum Dibuka</h2>
+      <p class="locked-message">
+        Pengumuman Siswa Eligible Jalur SNMBP 2026 akan dibuka pada:<br>
+        <strong>7 Januari 2026 pukul 18.00 WIB</strong>
+      </p>
+      <div class="countdown-container">
+        <div class="time-block">
+          <div class="time-number" id="days">00</div>
+          <div class="time-label">Hari</div>
+        </div>
+        <div class="time-block">
+          <div class="time-number" id="hours">00</div>
+          <div class="time-label">Jam</div>
+        </div>
+        <div class="time-block">
+          <div class="time-number" id="minutes">00</div>
+          <div class="time-label">Menit</div>
+        </div>
+        <div class="time-block">
+          <div class="time-number" id="seconds">00</div>
+          <div class="time-label">Detik</div>
+        </div>
+      </div>
+      <p class="locked-message" style="margin-top:40px;">
+        Mohon bersabar dan kembali lagi pada waktu yang telah ditentukan.<br>
+        Terima kasih.
+      </p>
+    </div>
+
+    <!-- Form Login -->
+    <div class="content" id="loginForm" style="display:none;">
+      <h2>Verifikasi Data Siswa</h2>
+      <p>Masukkan data Anda dengan benar untuk melihat hasil pengumuman.</p>
+      <input type="text" id="nama" placeholder="Nama Lengkap Siswa (HURUF KAPITAL SEMUA)" autocomplete="off">
+      <input type="text" id="nisn" placeholder="NISN (10 digit)" maxlength="10" autocomplete="off">
+      
+      <div class="captcha">
+        <span id="captchaQuestion"></span> = 
+        <input type="text" id="captchaAnswer" placeholder="?" style="width:80px; text-align:center;" autocomplete="off">
+      </div>
+      
+      <button id="submitBtn" onclick="cekKelulusan()">Lihat Hasil Pengumuman</button>
+    </div>
+
+    <!-- Hasil -->
+    <div class="content result" id="result">
+      <h2 id="judulHasil"></h2>
+      <p id="pesanHasil"></p>
+      <div id="keteranganTambahan"></div>
+      <button onclick="downloadPDF()" style="margin-top:20px;">Download Hasil sebagai PDF</button>
+      <button onclick="ulang()" style="margin-top:10px; background:#666;">Kembali ke Form</button>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading-overlay" id="loading">
+      <div class="spinner"></div>
+      <div class="loading-text">Memproses data Anda...</div>
+    </div>
+
+    <footer>
+      © 2026 SMA Swasta St. Yosep Aekkanopan | Panitia Seleksi & Kelulusan
+    </footer>
+  </div>
+
+  <!-- Audio Elements (hidden) -->
+  <audio id="tickSound" src="https://cdn.freesound.org/previews/654/654755_5674468-lq.mp3" preload="auto"></audio>
+  <audio id="beepSound" src="https://cdn.freesound.org/previews/341/341695_4281787-lq.mp3" preload="auto"></audio>
+  <audio id="fanfareSound" src="https://cdn.freesound.org/previews/320/320737_4281787-lq.mp3" preload="auto"></audio>
+
+  <script>
+    const tanggalBuka = new Date('2026-01-07T18:00:00+07:00').getTime();
+
+    // Audio objects
+    const tick = document.getElementById('tickSound');
+    const beep = document.getElementById('beepSound');
+    const fanfare = document.getElementById('fanfareSound');
+
+    tick.volume = 0.3;
+    beep.volume = 0.5;
+    fanfare.volume = 0.6;
+
+    let previousSeconds = -1;
+    let isOpened = false;
+
+    const dataSiswa = [ /* semua data siswa seperti sebelumnya */ ];
+
+    let siswaDitemukan = null;
+    let captchaCorrect = 0;
+
+    function pad(num) {
+      return num < 10 ? '0' + num : num;
+    }
+
+    function animateFlip(element, newValue) {
+      const current = element.textContent;
+      if (current === newValue) return;
+
+      const flipTop = document.createElement('div');
+      flipTop.className = 'flip-card';
+      flipTop.textContent = current;
+      flipTop.style.animation = 'flipTop 0.6s ease-in';
+
+      const flipBottom = document.createElement('div');
+      flipBottom.className = 'flip-card';
+      flipBottom.textContent = newValue;
+      flipBottom.style.animation = 'flipBottom 0.6s ease-in';
+      flipBottom.style.animationDelay = '0.3s';
+
+      element.innerHTML = '';
+      element.appendChild(flipTop);
+      element.appendChild(flipBottom);
+
+      setTimeout(() => {
+        element.textContent = newValue;
+      }, 600);
+    }
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = tanggalBuka - now;
+
+      if (distance <= 0) {
+        if (!isOpened) {
+          fanfare.play();
+          isOpened = true;
+        }
+        document.getElementById('lockedPage').style.display = 'none';
+        document.getElementById('loginForm').style.display = 'block';
+        generateCaptcha();
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      animateFlip(document.getElementById('days'), pad(days));
+      animateFlip(document.getElementById('hours'), pad(hours));
+      animateFlip(document.getElementById('minutes'), pad(minutes));
+      animateFlip(document.getElementById('seconds'), pad(seconds));
+
+      // Efek suara
+      if (seconds !== previousSeconds) {
+        tick.currentTime = 0;
+        tick.play();
+
+        if (seconds <= 10 && seconds > 0 && minutes === 0 && hours === 0 && days === 0) {
+          beep.currentTime = 0;
+          beep.play();
+        }
+
+        previousSeconds = seconds;
+      }
+
+      setTimeout(updateCountdown, 1000);
+    }
+
+    updateCountdown();
+
+    function generateCaptcha() {
+      const a = Math.floor(Math.random() * 10) + 1;
+      const b = Math.floor(Math.random() * 10) + 1;
+      captchaCorrect = a + b;
+      document.getElementById('captchaQuestion').textContent = `${a} + ${b}`;
+      document.getElementById('captchaAnswer').value = '';
+    }
+
+    // Fungsi cekKelulusan, downloadPDF, ulang tetap sama seperti versi sebelumnya
+    // (copy dari kode sebelumnya agar lengkap)
+
+    // Animasi flip
+    const style = document.createElement('style');
+    style.innerHTML = `
+      @keyframes flipTop {
+        0% { transform: rotateX(0deg); }
+        50% { transform: rotateX(-90deg); }
+        100% { transform: rotateX(-90deg); }
+      }
+      @keyframes flipBottom {
+        0% { transform: rotateX(90deg); }
+        50% { transform: rotateX(90deg); }
+        100% { transform: rotateX(0deg); }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
